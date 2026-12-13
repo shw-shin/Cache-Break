@@ -43,13 +43,17 @@ analysis/                  full analysis
   tlb_fit.py               TLB-miss model check, figure F9
   figs/  out/              generated figures and tables
 final-report/
+  ELEC554_Project_Cache-Break_Final-report.pdf   final report
   figs/make_figs.py        figures used in the final report (PNG + PDF)
   figs/*.png, *.pdf        generated figures
   scripts/res_nums.py      prints the numbers quoted in the Results section
-midterm-report/            midterm report (PDF) and its figures
+midterm-report/
+  ELEC554_Project_Cache-Break_Midterm-report.pdf midterm report
+  Fig/                     midterm report figures
 ```
 
-The final report PDF will be added once it is finalized.
+**Reports:** [Final report (PDF)](final-report/ELEC554_Project_Cache-Break_Final-report.pdf) ·
+[Midterm report (PDF)](midterm-report/ELEC554_Project_Cache-Break_Midterm-report.pdf)
 
 ## What changed from the original code
 
