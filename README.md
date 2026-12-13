@@ -1,7 +1,7 @@
 # Cache Break — Measuring Memory Mountains Across Architectures
 
 ELEC 554 (Computer Systems Architecture), Rice University, Fall 2026 — team project.
-Team member: Seunghwan Shin, 
+(Team member: Seunghwan Shin, )
 
 We measure the **latency memory mountain** (array size × stride, CSAPP 3e §6.6.1) with a
 pointer-chasing micro-benchmark on several CPUs. From it we read cache capacities (temporal
