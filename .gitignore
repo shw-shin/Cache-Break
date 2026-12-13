@@ -1,0 +1,25 @@
+# compiled benchmark binaries
+check_v2
+check_v2_fast
+*.exe
+*.o
+a.out
+
+# new benchmark output written next to the scripts (copy into results-data/ instead)
+src/results/
+src/*.csv
+src/*.log
+src/spec_*.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+~$*

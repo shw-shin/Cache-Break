@@ -1,0 +1,55 @@
+[13:29:06] Cache Break run: label=i7 set=C 
+[13:29:06] folder: ~/cache
+[13:29:06] run prefix: taskset -c 0
+[13:29:06] log: run_i7_20261207_132906.log
+[13:29:06] load:  13:29:06 up 4 min,  1 user,  load average: 0.21, 0.08, 0.02
+[13:29:06] (1) recording specs -> spec_i7_20261207_132906.txt
+[13:29:06] (2) compiling with: gcc -O2 -Wall
+  $ gcc -O2 -Wall -o check_v2 check_size_with_shuffle_edit_v2.c -lm
+  $ gcc -O2 -Wall -o check_v2_fast check_size_with_shuffle_edit_v2_fast.c -lm
+[13:29:07] (3) running set C: check_v2:0:- check_v2:1:- check_v2:2:-
+[13:29:07] --- run 1: check_v2 0 0 i7
+  $ taskset -c 0 ./check_v2 0 0 i7
+saving to results/i7_m0_20261207_132907.csv
+run 1/3 ...
+run 2/3 ...
+run 3/3 ...
+saved results/i7_m0_20261207_132907.csv
+[13:32:14]     file:  results/i7_m0_20261207_132907.csv
+[13:32:14]     rows:  3457 (expected 3457)
+[13:32:14]     cpu:   0 
+[13:32:14]     time:  186.5 s
+[13:32:14]     L1 median ns (<=16 KB): 0.9191
+[13:32:14] --- run 2: check_v2 1 0 i7
+  $ taskset -c 0 ./check_v2 1 0 i7
+saving to results/i7_m1_20261207_133214.csv
+run 1/3 ...
+run 2/3 ...
+run 3/3 ...
+saved results/i7_m1_20261207_133214.csv
+[14:49:48]     file:  results/i7_m1_20261207_133214.csv
+[14:49:48]     rows:  3457 (expected 3457)
+[14:49:48]     cpu:   0 
+[14:49:48]     time:  4654.4 s
+[14:49:48]     L1 median ns (<=16 KB): 0.9191
+[14:49:48] --- run 3: check_v2 2 0 i7
+  $ taskset -c 0 ./check_v2 2 0 i7
+saving to results/i7_m2_20261207_144948.csv
+run 1/3 ...
+run 2/3 ...
+run 3/3 ...
+saved results/i7_m2_20261207_144948.csv
+[16:08:24]     file:  results/i7_m2_20261207_144948.csv
+[16:08:24]     rows:  3457 (expected 3457)
+[16:08:24]     cpu:   0 
+[16:08:24]     time:  4715.8 s
+[16:08:24]     L1 median ns (<=16 KB): 0.9179
+[16:08:24] (5) summary
+[16:08:24]     total time: 159 min
+[16:08:24]     result: results/i7_m0_20261207_132907.csv
+[16:08:24]     result: results/i7_m1_20261207_133214.csv
+[16:08:24]     result: results/i7_m2_20261207_144948.csv
+[16:08:24]     spec:   spec_i7_20261207_132906.txt
+[16:08:24]     log:    run_i7_20261207_132906.log
+[16:08:24] all checks passed
+[16:08:24] copy results/*.csv, spec_i7_20261207_132906.txt and run_i7_20261207_132906.log into the project folder results/i7/ (do not rename)

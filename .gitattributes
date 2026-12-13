@@ -1,0 +1,11 @@
+# keep Unix line endings so the scripts run on Linux/macOS/WSL even after a Windows checkout
+*.sh  text eol=lf
+*.c   text eol=lf
+*.py  text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+*.log text eol=lf
+*.md  text eol=lf
+*.pdf  binary
+*.png  binary
+*.jpeg binary

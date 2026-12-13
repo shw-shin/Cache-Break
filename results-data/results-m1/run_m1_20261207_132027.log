@@ -1,0 +1,72 @@
+[13:20:27] Cache Break run: label=m1 set=A 
+[13:20:27] folder: ~/cache
+[13:20:27] run prefix: caffeinate -i
+[13:20:27] log: run_m1_20261207_132027.log
+[13:20:27] load: 13:20  up  2:48, 2 users, load averages: 3.43 2.95 2.59
+[13:20:27] (1) recording specs -> spec_m1_20261207_132027.txt
+[13:20:27] (2) compiling with: gcc -O2 -Wall
+  $ gcc -O2 -Wall -o check_v2 check_size_with_shuffle_edit_v2.c -lm
+check_size_with_shuffle_edit_v2.c:270:17: warning: unused variable 'path' [-Wunused-variable]
+  270 |         char buf[256], path[256];
+      |                        ^~~~
+check_size_with_shuffle_edit_v2.c:191:12: warning: unused function 'read_line' [-Wunused-function]
+  191 | static int read_line(const char *path, char *buf, size_t n)
+      |            ^~~~~~~~~
+2 warnings generated.
+  $ gcc -O2 -Wall -o check_v2_fast check_size_with_shuffle_edit_v2_fast.c -lm
+check_size_with_shuffle_edit_v2_fast.c:288:17: warning: unused variable 'path' [-Wunused-variable]
+  288 |         char buf[256], path[256];
+      |                        ^~~~
+check_size_with_shuffle_edit_v2_fast.c:209:12: warning: unused function 'read_line' [-Wunused-function]
+  209 | static int read_line(const char *path, char *buf, size_t n)
+      |            ^~~~~~~~~
+2 warnings generated.
+[13:20:28] (3) running set A: check_v2:0:- check_v2_fast:1:3 check_v2_fast:2:3
+[13:20:28] --- run 1: check_v2 0 0 m1
+  $ caffeinate -i ./check_v2 0 0 m1
+saving to results/m1_m0_20261207_132028.csv
+run 1/3 ...
+run 2/3 ...
+run 3/3 ...
+saved results/m1_m0_20261207_132028.csv
+[13:22:21]     file:  results/m1_m0_20261207_132028.csv
+[13:22:21]     rows:  3457 (expected 3457)
+[13:22:21]     cpu:   -1 
+[13:22:21]     time:  112.8 s
+[13:22:21]     L1 median ns (<=16 KB): 0.9360
+[13:22:21]     macOS cache lines recorded: 7
+[13:22:21] --- run 2: check_v2_fast 1 0 m1 3
+  $ caffeinate -i ./check_v2_fast 1 0 m1 3
+saving to results/m1_m1_t3_20261207_132221.csv
+run 1/3 ...
+run 2/3 ...
+run 3/3 ...
+saved results/m1_m1_t3_20261207_132221.csv
+[13:48:52]     file:  results/m1_m1_t3_20261207_132221.csv
+[13:48:52]     rows:  3457 (expected 3457)
+[13:48:52]     cpu:   -1 
+[13:48:52]     time:  1590.8 s
+[13:48:52]     L1 median ns (<=16 KB): 0.9360
+[13:48:52]     macOS cache lines recorded: 7
+[13:48:52] --- run 3: check_v2_fast 2 0 m1 3
+  $ caffeinate -i ./check_v2_fast 2 0 m1 3
+saving to results/m1_m2_t3_20261207_134852.csv
+run 1/3 ...
+run 2/3 ...
+run 3/3 ...
+saved results/m1_m2_t3_20261207_134852.csv
+[14:15:25]     file:  results/m1_m2_t3_20261207_134852.csv
+[14:15:25]     rows:  3457 (expected 3457)
+[14:15:25]     cpu:   -1 
+[14:15:25]     time:  1592.6 s
+[14:15:25]     L1 median ns (<=16 KB): 0.9360
+[14:15:25]     macOS cache lines recorded: 7
+[14:15:25] (5) summary
+[14:15:25]     total time: 54 min
+[14:15:25]     result: results/m1_m0_20261207_132028.csv
+[14:15:25]     result: results/m1_m1_t3_20261207_132221.csv
+[14:15:25]     result: results/m1_m2_t3_20261207_134852.csv
+[14:15:25]     spec:   spec_m1_20261207_132027.txt
+[14:15:25]     log:    run_m1_20261207_132027.log
+[14:15:25] all checks passed
+[14:15:25] copy results/*.csv, spec_m1_20261207_132027.txt and run_m1_20261207_132027.log into the project folder results/m1/ (do not rename)

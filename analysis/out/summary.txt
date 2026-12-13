@@ -1,0 +1,95 @@
+Cache Break analysis summary (median of 3 runs)
+
+Input files:
+  i7     m0  results-data\results-i7\i7_m0_20261207_132907.csv  total_seconds=186.5  load_start=0.27 0.09 0.02
+  i7     m1  results-data\results-i7\i7_m1_20261207_133214.csv  total_seconds=4654.4  load_start=0.97 0.50 0.20
+  i7     m2  results-data\results-i7\i7_m2_20261207_144948.csv  total_seconds=4715.8  load_start=1.00 1.00 1.00
+  clear  m0  results-data\results-clear\clear_m0_20261207_033623.csv  total_seconds=338.6  load_start=0.13 0.21 0.19
+  clear  m1  results-data\results-clear\clear_m1_20261207_034201.csv  total_seconds=3854.4  load_start=1.25 0.94 0.53
+  clear  m2  results-data\results-clear\clear_m2_20261207_044616.csv  total_seconds=3841.7  load_start=1.09 1.19 1.18
+  rpi5   m0  results-data\results-rpi\rpi5_m0_20261107_010448.csv  total_seconds=295.0  load_start=0.11 0.12 0.08
+  rpi5   m1  results-data\results-rpi\rpi5_m1_20261107_010943.csv  total_seconds=5779.0  load_start=1.35 0.83 0.40
+  rpi5   m2  results-data\results-rpi\rpi5_m2_20261107_024602.csv  total_seconds=5782.3  load_start=1.00 1.00 1.00
+  m3     m0  results-data\results-m3\m3_m0_20261207_103924.csv  total_seconds=92.1  load_start=4.01 2.87 4.10
+  m3     m1  results-data\results-m3\m3_m1_20261207_104056.csv  total_seconds=4006.0  load_start=2.65 2.70 3.90
+  m3     m2  results-data\results-m3\m3_m2_20261207_114742.csv  total_seconds=4011.3  load_start=1.72 1.65 1.64
+  m1     m0  results-data\results-m1\m1_m0_20261207_132028.csv  total_seconds=112.8  load_start=3.39 2.95 2.59
+  m1     m1  results-data\results-m1\m1_m1_t3_20261207_132221.csv  total_seconds=1590.8  load_start=1.96 2.58 2.49
+  m1     m2  results-data\results-m1\m1_m2_t3_20261207_134852.csv  total_seconds=1592.6  load_start=1.71 1.69 1.80
+
+Detected steps (shuffled FY, line stride, ratio >= 1.3; cluster -> first):
+  platform  last fast first slow  ratio
+  i7              48K        56K   2.98
+  i7               1M      1.25M   1.34
+  i7              16M        24M   1.90
+  clear           32K        40K   2.99
+  clear          160K       320K   4.04
+  clear           24M        32M   2.89
+  rpi5            64K        80K   2.87
+  rpi5           384K       448K   1.32
+  rpi5             2M         3M   2.14
+  m3             128K       160K   2.54
+  m3             192K       224K   1.33
+  m3              14M        20M   3.84
+  m3              28M        40M   1.79
+  m1             128K       160K   4.38
+  m1               8M        10M   1.32
+  m1              16M        24M   2.61
+
+Spec sizes:
+  i7       L1d 48K, L2 1.25M, L3 24M
+  clear    L1d 32K, L2 256K, L3 25M
+  rpi5     L1d 64K, L2 512K, L3 2M
+  m3       L1d 128K, L2 16M
+  m1       L1d 128K, L2 12M
+
+Level latency (median of FY line-stride values inside the size range):
+  i7       L1d           5K-24K     0.92 ns
+  i7       L2          96K-640K     2.77 ns
+  i7       L3          2.5M-12M    11.59 ns
+  i7       DRAM       128M-256M   102.05 ns
+  clear    L1d           5K-16K     1.28 ns
+  clear    L2          64K-128K     3.54 ns
+  clear    L3        512K-12.5M    17.04 ns
+  clear    DRAM       128M-256M    89.73 ns
+  rpi5     L1d           5K-32K     1.67 ns
+  rpi5     L2         128K-256K     4.79 ns
+  rpi5     L3             1M-1M    15.00 ns
+  rpi5     DRAM       128M-256M   114.48 ns
+  m3       L1d           5K-64K     0.99 ns
+  m3       L2           256K-8M     5.76 ns
+  m3       DRAM       128M-256M   100.98 ns
+  m1       L1d           5K-64K     0.94 ns
+  m1       L2           256K-6M     5.46 ns
+  m1       DRAM       128M-256M   102.61 ns
+
+Prefetcher effect at 256 MB, line stride:
+  i7       seq   3.97 ns   FY  104.18 ns   ratio  26.2x   (seq stride 8 B: 1.02 ns)
+  clear    seq   6.55 ns   FY   90.12 ns   ratio  13.8x   (seq stride 8 B: 1.41 ns)
+  rpi5     seq   4.58 ns   FY  115.40 ns   ratio  25.2x   (seq stride 8 B: 1.71 ns)
+  m3       seq   9.45 ns   FY  100.88 ns   ratio  10.7x   (seq stride 8 B: 0.29 ns)
+  m1       seq   8.05 ns   FY  103.35 ns   ratio  12.8x   (seq stride 8 B: 0.97 ns)
+
+Sattolo / Fisher-Yates ratio (all sizes x strides):
+  i7       median 1.0002   90th pct |r-1|   3.7%   max |r-1|  68.1%
+  clear    median 1.0004   90th pct |r-1|   8.2%   max |r-1|  35.5%
+  rpi5     median 1.0001   90th pct |r-1|   2.6%   max |r-1|  22.7%
+  m3       median 1.0000   90th pct |r-1|  18.3%   max |r-1|  38.5%
+  m1       median 1.0000   90th pct |r-1|   2.7%   max |r-1|  14.5%
+
+Run-to-run spread (max-min)/median:
+  i7       m0  median  9.48%   cells >10%:  46.4%   max  301.9%
+  i7       m1  median  2.41%   cells >10%:  15.2%   max   73.8%
+  i7       m2  median  4.78%   cells >10%:  32.2%   max  123.4%
+  clear    m0  median  1.95%   cells >10%:  24.7%   max  126.2%
+  clear    m1  median  3.28%   cells >10%:  36.3%   max   85.5%
+  clear    m2  median  2.17%   cells >10%:  18.1%   max   65.9%
+  rpi5     m0  median  0.24%   cells >10%:   3.8%   max   40.6%
+  rpi5     m1  median  0.24%   cells >10%:   6.8%   max   85.8%
+  rpi5     m2  median  0.24%   cells >10%:  10.5%   max   35.6%
+  m3       m0  median  3.07%   cells >10%:  29.1%   max  262.5%
+  m3       m1  median  2.92%   cells >10%:  42.5%   max   73.2%
+  m3       m2  median  2.21%   cells >10%:  35.6%   max  201.3%
+  m1       m0  median  0.29%   cells >10%:   5.3%   max   69.4%
+  m1       m1  median  0.42%   cells >10%:   3.8%   max   86.0%
+  m1       m2  median  0.43%   cells >10%:   3.3%   max   31.0%
